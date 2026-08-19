@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bgTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a3b8f"/>
+      <stop offset="50%" stop-color="#7a4fb5"/>
+      <stop offset="100%" stop-color="#2f6fd6"/>
+    </linearGradient>
+    <style>
+      .layer { animation-timing-function: linear; animation-iteration-count: infinite; }
+      .l1 { animation-name: shiftT; animation-duration: 14s; }
+      .l2 { animation-name: shiftT; animation-duration: 22s; animation-direction: reverse; }
+      @keyframes shiftT {
+        from { transform: translateX(0); }
+        to { transform: translateX(-1200px); }
+      }
+      .bg-shift { animation: hueShiftT 16s linear infinite; }
+      @keyframes hueShiftT {
+        0%   { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(360deg); }
+      }
+    </style>
+  </defs>
+
+  <!-- Main body: fills the top strip, bottom edge dips in a gentle wave -->
+  <path class="bg-shift" fill="url(#bgTop)"
+    d="M0,0 L1200,0 L1200,28 C1000,44,800,20,600,36 C400,52,200,24,0,36 Z"/>
+
+  <!-- Two drifting highlight waves riding just above the main edge, for depth -->
+  <g class="layer l2" fill="#ffffff" fill-opacity="0.10">
+    <path d="M0,0 L1200,0 L1200,22 C1000,36,800,16,600,29 C400,42,200,20,0,29 Z"/>
+    <path transform="translate(1200,0)" d="M0,0 L1200,0 L1200,22 C1000,36,800,16,600,29 C400,42,200,20,0,29 Z"/>
+  </g>
+  <g class="layer l1" fill="#ffffff" fill-opacity="0.14">
+    <path d="M0,0 L1200,0 L1200,16 C1000,27,800,12,600,21 C400,30,200,14,0,21 Z"/>
+    <path transform="translate(1200,0)" d="M0,0 L1200,0 L1200,16 C1000,27,800,12,600,21 C400,30,200,14,0,21 Z"/>
+  </g>
+</svg>

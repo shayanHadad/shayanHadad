@@ -1,0 +1,60 @@
+<svg viewBox="0 0 480 44" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="typeClipLine1">
+      <rect id="revealRect1" x="0" y="0" width="0" height="20"/>
+    </clipPath>
+    <clipPath id="typeClipLine2">
+      <rect id="revealRect2" x="0" y="20" width="0" height="24"/>
+    </clipPath>
+    <style>
+      .caption-text {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 14px;
+        fill: #4a9eff;
+      }
+      #revealRect1 {
+        animation: line1Reveal 9s steps(28, jump-end) infinite;
+      }
+      #revealRect2 {
+        animation: line2Reveal 9s steps(33, jump-end) infinite;
+      }
+      .cursor {
+        fill: #4a9eff;
+        animation: cursorMove 9s steps(30, jump-end) infinite,
+                   blinkCursor 0.8s steps(1, jump-end) infinite;
+      }
+      @keyframes line1Reveal {
+        0%   { width: 0px; }
+        22%  { width: 240px; }
+        90%  { width: 240px; }
+        100% { width: 0px; }
+      }
+      @keyframes line2Reveal {
+        0%   { width: 0px; }
+        30%  { width: 0px; }
+        55%  { width: 285px; }
+        65%  { width: 285px; }
+        85%  { width: 0px; }
+        100% { width: 0px; }
+      }
+      @keyframes cursorMove {
+        0%   { transform: translate(0px, 2px); }
+        22%  { transform: translate(240px, 2px); }
+        30%  { transform: translate(0px, 22px); }
+        55%  { transform: translate(285px, 22px); }
+        65%  { transform: translate(285px, 22px); }
+        85%  { transform: translate(0px, 22px); }
+        90%  { transform: translate(240px, 2px); }
+        100% { transform: translate(0px, 2px); }
+      }
+      @keyframes blinkCursor {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <text x="0" y="16" class="caption-text" clip-path="url(#typeClipLine1)">I hope you don't mind George</text>
+  <text x="0" y="36" class="caption-text" clip-path="url(#typeClipLine2)">playing around while you explore.</text>
+  <rect class="cursor" x="0" y="0" width="2" height="17"/>
+</svg>
